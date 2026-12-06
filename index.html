@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>chill嬲 · 拍拖急救站 💕</title>
+    <meta name="description" content="專為香港情侶而設嘅全新網站！食咩好、去邊好、15分鐘冷靜倒數、破冰和好小遊戲同100條深度對話題目卡。">
+
+    <!-- Open Graph / Threads / WhatsApp Link Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="chill嬲 · 專為香港情侶而設嘅全新網站 💕">
+    <meta property="og:description" content="食咩好剔除地雷、去邊好盲盒任務、15分鐘冷靜倒數、破冰和好小遊戲＋100條深度對話題目，希望你哋日日都開開心心、甜甜蜜蜜！">
+    <meta property="og:image" content="https://anyponnie.github.io/chill-lao/cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="chill嬲 · 專為香港情侶而設嘅全新網站 💕">
+    <meta name="twitter:description" content="專治選擇困難同小晦氣！食咩好、去邊好、吵架緩解一站式情侶小工具。">
+    <meta name="twitter:image" content="https://anyponnie.github.io/chill-lao/cover.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans TC & Zen Maru Gothic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF9',
+                        peach: {
+                            50: '#FFF5F2',
+                            100: '#FFE8E0',
+                            200: '#FFD0C2',
+                            300: '#FFB099',
+                            400: '#FF8A6B',
+                            500: '#F96A46',
+                        },
+                        avocado: {
+                            50: '#F4F9F4',
+                            100: '#E3F1E4',
+                            200: '#C5E3C7',
+                            300: '#9ACE9E',
+                            400: '#6EB574',
+                            500: '#4C9A52',
+                        },
+                        mist: {
+                            50: '#F3F8FC',
+                            100: '#E2EFF8',
+                            200: '#C2DFF1',
+                            300: '#95C6E6',
+                            400: '#64A8D8',
+                            500: '#3D8BC4',
+                        },
+                        cocoa: {
+                            700: '#5C4B43',
+                            800: '#43352F',
+                            900: '#2E231E',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 24px -4px rgba(92, 75, 67, 0.08)',
+                        'card': '0 4px 14px -2px rgba(92, 75, 67, 0.06)',
+                        'cute-peach': '0 4px 0px #E07053',
+                        'cute-avocado': '0 4px 0px #4C8E51',
+                        'cute-mist': '0 4px 0px #4384B2',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF9;
+            color: #43352F;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        .bg-doodle {
+            background-image: radial-gradient(#EADCD3 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .btn-press {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .btn-press:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes breatheCycle {
+            0%, 100% { transform: scale(0.82); background-color: #E2EFF8; }
+            33.33% { transform: scale(1.18); background-color: #C2DFF1; }
+            66.66% { transform: scale(1.18); background-color: #E3F1E4; }
+        }
+        .breathing-active {
+            animation: breatheCycle 12s infinite ease-in-out;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+            75% { transform: rotate(-3deg); }
+        }
+        .animate-wiggle {
+            animation: wiggle 0.45s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-doodle min-h-screen pb-28">
+
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-sm"></div>
+
+    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-orange-100 px-4 py-2.5">
+        <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-peach-50 border-2 border-peach-200 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 80 80" class="w-11 h-11 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="拍拖急救站情侶插畫標誌">
+                        <path d="M40 16C38.2 13.4 34.4 13.4 32.8 16.1C31.4 18.4 32.6 21.5 40 26C47.4 21.5 48.6 18.4 47.2 16.1C45.6 13.4 41.8 13.4 40 16Z" fill="#FF8A6B" stroke="#43352F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17 66C17 55.5 22.5 50 30 50C35.5 50 39 53.5 40 57" fill="#FFB099" stroke="#43352F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="28.5" cy="37" r="10.5" fill="#FFF2E6" stroke="#43352F" stroke-width="2.4"/>
+                        <path d="M18.5 35C18.5 28 23.5 24.5 29.5 25C35.5 25.5 39 29.5 38.5 34.5C35.5 32 31.5 31.5 26.5 32.5C22.5 33.3 20 34.5 18.5 35Z" fill="#43352F" stroke="#43352F" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="25.5" cy="38" r="1.5" fill="#43352F"/>
+                        <circle cx="32.5" cy="38" r="1.5" fill="#43352F"/>
+                        <ellipse cx="23.5" cy="40.5" rx="2.2" ry="1.3" fill="#FF9E8A" opacity="0.75"/>
+                        <ellipse cx="34.5" cy="40.5" rx="2.2" ry="1.3" fill="#FF9E8A" opacity="0.75"/>
+                        <path d="M27.5 41.5C28.5 42.8 30.2 42.8 31.2 41.5" stroke="#43352F" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M40 57C41 53.5 44.5 50 50 50C57.5 50 63 55.5 63 66" fill="#C5E3C7" stroke="#43352F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="51.5" cy="37" r="10.5" fill="#FFF2E6" stroke="#43352F" stroke-width="2.4"/>
+                        <path d="M41.5 35C41.5 28 46.5 24.5 52.5 25C58.5 25.5 62 29.5 61.5 34.5C58.5 32 54.5 31.5 49.5 32.5C45.5 33.3 43 34.5 41.5 35Z" fill="#5C4B43" stroke="#43352F" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="48.5" cy="38" r="1.5" fill="#43352F"/>
+                        <circle cx="55.5" cy="38" r="1.5" fill="#43352F"/>
+                        <ellipse cx="46.5" cy="40.5" rx="2.2" ry="1.3" fill="#FF9E8A" opacity="0.75"/>
+                        <ellipse cx="57.5" cy="40.5" rx="2.2" ry="1.3" fill="#FF9E8A" opacity="0.75"/>
+                        <path d="M50.5 41.5C51.5 42.8 53.2 42.8 54.2 41.5" stroke="#43352F" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M36 60C38.5 58 41.5 58 44 60" stroke="#43352F" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-black text-base sm:text-lg text-cocoa-900 tracking-tight leading-tight truncate">chill嬲</h1>
+                    <p class="text-[11px] font-bold text-peach-500 truncate">專為香港情侶而設嘅全新網站</p>
+                </div>
+            </div>
+
+            <button type="button" onclick="openQuickHelpModal()" class="shrink-0 text-xs font-bold bg-white border-2 border-orange-100 text-cocoa-700 px-3 py-1.5 rounded-full active:scale-95 transition">
+                💡 簡介
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-4 pt-5">
+
+        <!-- TAB 1: 【食咩好】 -->
+        <section id="tab-eat" class="space-y-4">
+            <div class="bg-gradient-to-br from-peach-100 via-peach-50 to-orange-50 border-2 border-peach-200 rounded-3xl p-4 shadow-card">
+                <span class="inline-block bg-white/90 text-peach-500 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">
+                    🍜 食咩好 · 告別「隨便啦」
+                </span>
+                <h2 class="text-lg sm:text-xl font-black text-cocoa-900">今日唔想食咩？先剔除地雷！</h2>
+                <p class="text-xs text-cocoa-700 mt-1 leading-relaxed">
+                    揀好地區同今日<b>唔想食</b>嘅選項，一鍵抽出提案，再直連 OpenRice 或 Google Maps。
+                </p>
+            </div>
+
+            <div class="bg-white border-2 border-orange-100 rounded-3xl p-4 shadow-card">
+                <label class="block text-xs font-black text-cocoa-800 mb-2.5">📍 1. 揀選心水地區</label>
+                <div class="grid grid-cols-4 gap-2" id="eat-district-group">
+                    <button type="button" data-district="不限" class="district-btn bg-peach-400 text-white border-2 border-peach-500 font-bold text-xs py-2.5 rounded-2xl transition">不限</button>
+                    <button type="button" data-district="港島" class="district-btn bg-cream text-cocoa-700 border-2 border-orange-100 font-bold text-xs py-2.5 rounded-2xl transition">港島</button>
+                    <button type="button" data-district="九龍" class="district-btn bg-cream text-cocoa-700 border-2 border-orange-100 font-bold text-xs py-2.5 rounded-2xl transition">九龍</button>
+                    <button type="button" data-district="新界" class="district-btn bg-cream text-cocoa-700 border-2 border-orange-100 font-bold text-xs py-2.5 rounded-2xl transition">新界</button>
+                </div>
+            </div>
+
+            <div class="bg-white border-2 border-orange-100 rounded-3xl p-4 shadow-card">
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="text-xs font-black text-cocoa-800">🚫 2. 剔除今日「唔想食」或揀「和好甜品」</label>
+                    <button type="button" onclick="resetEatFilters()" class="text-[11px] font-bold text-peach-500 underline">重設</button>
+                </div>
+                <p class="text-[11px] text-cocoa-700/75 mb-3">紅色刪除線代表已剔除；黃色代表必備甜品／治癒系和好餐。</p>
+                <div id="eat-tags-container" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button type="button" id="btn-draw-eat" onclick="drawFoodResult(false)" class="sm:col-span-2 btn-press bg-peach-400 hover:bg-peach-500 text-white font-black text-base py-3.5 px-4 rounded-3xl shadow-cute-peach border-2 border-peach-500 flex items-center justify-center gap-2">
+                    <span class="text-xl">🎲</span>
+                    <span>隨機抽食咩好</span>
+                </button>
+                <button type="button" onclick="drawFoodResult(true)" class="btn-press bg-amber-100 hover:bg-amber-200 text-cocoa-900 font-black text-xs py-3.5 px-3 rounded-3xl border-2 border-amber-300 flex items-center justify-center gap-1.5">
+                    <span>🍰</span>
+                    <span>和好甜品模式</span>
+                </button>
+            </div>
+
+            <div id="eat-result-box" class="hidden"></div>
+        </section>
+
+        <!-- TAB 2: 【去邊好】 -->
+        <section id="tab-go" class="hidden space-y-4">
+            <div class="bg-gradient-to-br from-avocado-100 via-avocado-50 to-emerald-50 border-2 border-avocado-200 rounded-3xl p-4 shadow-card">
+                <span class="inline-block bg-white/90 text-avocado-500 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">
+                    🎡 去邊好 · 香港情侶約會提案
+                </span>
+                <h2 class="text-lg sm:text-xl font-black text-cocoa-900">唔知去邊拍拖？抽張盲盒任務卡！</h2>
+                <p class="text-xs text-cocoa-700 mt-1 mb-3 leading-relaxed">
+                    按天氣、心情或者拍拖喜好篩選好去處，亦可一鍵抽今日盲盒約會任務。
+                </p>
+                <button type="button" id="btn-draw-date" onclick="drawBlindBoxDate()" class="w-full btn-press bg-avocado-400 hover:bg-avocado-500 text-white font-black text-sm sm:text-base py-3.5 rounded-2xl shadow-cute-avocado border-2 border-avocado-500 flex items-center justify-center gap-2">
+                    <span class="text-xl">🎁</span>
+                    <span>抽今日盲盒約會任務卡</span>
+                </button>
+            </div>
+
+            <div id="date-blindbox-result" class="hidden"></div>
+
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-xs font-black text-cocoa-800">
+                        🗂️ 好去處清單 (<span id="date-count-badge">0</span>)
+                    </h3>
+                    <input type="text" id="date-search-input" oninput="filterDateSpots()" placeholder="搜尋地點或地區..." class="text-xs bg-white border-2 border-avocado-200 rounded-full px-3.5 py-1.5 focus:outline-none focus:border-avocado-400 w-40 sm:w-48">
+                </div>
+
+                <div id="date-categories" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+
+            <div id="date-spots-grid" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB 3: 【吵架緩解】 -->
+        <section id="tab-sos" class="hidden space-y-4">
+            <div class="bg-gradient-to-br from-mist-100 via-mist-50 to-sky-50 border-2 border-mist-200 rounded-3xl p-4 shadow-card">
+                <span class="inline-block bg-white/90 text-mist-500 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">
+                    🕊️ 吵架緩解 · 15 分鐘降溫空間
+                </span>
+                <h2 class="text-lg sm:text-xl font-black text-cocoa-900">情緒上頭先停一停，畀大家 15 分鐘</h2>
+                <p class="text-xs text-cocoa-700 mt-1 leading-relaxed">
+                    嘈交嗰陣最怕急住拗贏而講出傷人說話。用下面 15 分鐘冷靜倒數同暖心安撫語句降降溫先。
+                </p>
+            </div>
+
+            <div class="bg-white border-2 border-mist-200 rounded-3xl p-5 shadow-card text-center space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black bg-mist-100 text-mist-500 px-3 py-1 rounded-full">
+                        ⏳ 15 分鐘冷靜倒數
+                    </span>
+                    <button type="button" onclick="resetCalmTimer()" class="text-xs font-bold text-cocoa-700 underline">
+                        重設 15:00
+                    </button>
+                </div>
+
+                <div class="relative w-44 h-44 mx-auto my-2 flex items-center justify-center">
+                    <div id="breathing-circle" class="w-36 h-36 rounded-full bg-mist-100 border-4 border-mist-200 flex flex-col items-center justify-center shadow-inner transition-colors">
+                        <span id="timer-display" class="text-3xl font-black text-cocoa-900 tracking-wider">15:00</span>
+                        <span id="breathing-phase" class="text-[11px] font-bold text-mist-500 mt-1 px-2">吸氣 · 停留 · 呼氣</span>
+                    </div>
+                </div>
+
+                <div id="comfort-wording-box" class="bg-mist-50/90 border-2 border-mist-200/80 rounded-2xl p-3.5 text-left space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="comfort-stage-badge" class="text-[11px] font-black text-mist-500">
+                            🫂 暖心安撫 · 第 1 階段（0–5 分鐘）
+                        </span>
+                        <button type="button" onclick="cycleComfortWording()" class="text-[11px] font-bold text-mist-500 underline shrink-0">
+                            換一句暖語
+                        </button>
+                    </div>
+                    <p id="comfort-message-text" class="text-xs sm:text-sm font-bold text-cocoa-900 leading-relaxed"></p>
+                    <p id="comfort-subtext" class="text-[11px] text-cocoa-700 leading-relaxed"></p>
+                </div>
+
+                <div class="flex gap-2.5">
+                    <button type="button" id="btn-timer-toggle" onclick="toggleCalmTimer()" class="flex-1 btn-press bg-mist-400 hover:bg-mist-500 text-white font-black text-sm py-3.5 rounded-2xl shadow-cute-mist border-2 border-mist-500">
+                        ▶️ 開始 15 分鐘冷靜倒數
+                    </button>
+                    <button type="button" onclick="resetCalmTimer()" class="px-4 btn-press bg-cream text-cocoa-700 font-bold text-sm py-3.5 rounded-2xl border-2 border-orange-100">
+                        重設
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-50 to-peach-50 border-2 border-amber-200 rounded-3xl p-4 shadow-card flex items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <span class="inline-block text-[11px] font-black bg-amber-200/80 text-cocoa-900 px-2.5 py-0.5 rounded-full">
+                        🍰 破冰和好提案
+                    </span>
+                    <h3 class="text-sm font-black text-cocoa-900">冷靜完想食甜品／舒服地方傾偈？</h3>
+                    <p class="text-[11px] text-cocoa-700">一鍵跳去「食咩好」抽甜品或治癒系餐廳。</p>
+                </div>
+                <button type="button" onclick="goToMakeupEat()" class="shrink-0 btn-press bg-amber-300 hover:bg-amber-400 text-cocoa-900 font-black text-xs px-3.5 py-3 rounded-2xl border-2 border-amber-400">
+                    和好食咩好 →
+                </button>
+            </div>
+
+            <div class="bg-white border-2 border-avocado-200 rounded-3xl p-5 shadow-card space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black bg-avocado-100 text-avocado-500 px-3 py-1 rounded-full">🎮 破冰和好小遊戲</span>
+                    <span class="text-[11px] font-bold text-cocoa-700/60">共 10 款輕鬆破冰玩法</span>
+                </div>
+                <p class="text-xs text-cocoa-700 leading-relaxed">
+                    冷靜完唔知點開聲？揀一款或者隨機抽一個破冰和好小遊戲，用輕鬆玩樂嘅方式一齊笑返出嚟！
+                </p>
+
+                <div>
+                    <label class="block text-[11px] font-black text-cocoa-700 mb-2">1. 揀選破冰和好小遊戲（10 款）：</label>
+                    <div id="icebreaker-game-buttons" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div id="icebreaker-game-box" class="bg-avocado-50/80 border-2 border-avocado-200 rounded-2xl p-4 space-y-3"></div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" id="btn-random-icebreaker" onclick="drawRandomIcebreakerGame()" class="btn-press bg-avocado-400 hover:bg-avocado-500 text-white font-black text-xs py-3 rounded-2xl shadow-cute-avocado border-2 border-avocado-500">
+                        🎲 隨機抽 1 款破冰遊戲
+                    </button>
+                    <button type="button" onclick="cycleIcebreakerGame()" class="btn-press bg-cream hover:bg-avocado-50 text-cocoa-800 font-black text-xs py-3 rounded-2xl border-2 border-avocado-200">
+                        ⏭️ 試下一款小遊戲
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white border-2 border-mist-200 rounded-3xl p-5 shadow-card space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black bg-mist-100 text-mist-500 px-3 py-1 rounded-full shrink-0">💬 情侶深度對話題目卡</span>
+                    <span class="text-[11px] font-bold text-cocoa-700/65 text-right">深度傾偈先可以維繫感情</span>
+                </div>
+                <div id="deeptalk-theme-buttons" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                <div id="deeptalk-card-box" class="bg-gradient-to-br from-mist-50 via-white to-peach-50/50 border-2 border-mist-200 rounded-3xl p-4 space-y-3"></div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="drawNextDeepTalk(false)" class="btn-press bg-mist-400 hover:bg-mist-500 text-white font-black text-xs py-3 rounded-2xl shadow-cute-mist border-2 border-mist-500">
+                        ⏭️ 抽下一條題目
+                    </button>
+                    <button type="button" id="btn-deeptalk-blind" onclick="drawNextDeepTalk(true)" class="btn-press bg-cream hover:bg-mist-50 text-cocoa-800 font-black text-xs py-3 rounded-2xl border-2 border-mist-300">
+                        🎲 隨機盲抽
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-10 pt-5 pb-4 border-t border-orange-100 text-center space-y-1">
+            <p class="text-xs font-black text-cocoa-800">designed by @anyponnie</p>
+            <p class="text-xs font-bold text-peach-500">多謝你支持呢個網站呀～希望你哋識得多啲照顧自己同彼此嘅感受，繼續甜甜蜜蜜 💕</p>
+        </footer>
+
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-orange-100 px-3 py-2 shadow-soft">
+        <div class="max-w-lg mx-auto grid grid-cols-3 gap-2">
+            <button type="button" onclick="switchTab('eat')" id="nav-eat" class="flex flex-col items-center justify-center py-2 rounded-2xl bg-peach-100 text-peach-500 transition">
+                <span class="text-lg leading-none mb-1">🍜</span>
+                <span class="text-xs font-black">食咩好</span>
+            </button>
+            <button type="button" onclick="switchTab('go')" id="nav-go" class="flex flex-col items-center justify-center py-2 rounded-2xl text-cocoa-700 hover:bg-cream transition">
+                <span class="text-lg leading-none mb-1">🎡</span>
+                <span class="text-xs font-black">去邊好</span>
+            </button>
+            <button type="button" onclick="switchTab('sos')" id="nav-sos" class="flex flex-col items-center justify-center py-2 rounded-2xl text-cocoa-700 hover:bg-cream transition">
+                <span class="text-lg leading-none mb-1">🕊️</span>
+                <span class="text-xs font-black">吵架緩解</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="help-modal" class="fixed inset-0 z-50 bg-cocoa-900/40 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-cream border-2 border-peach-200 rounded-3xl max-w-sm w-full p-5 shadow-xl animate-pop space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="font-black text-base text-cocoa-900">💕 chill嬲 · 拍拖急救站</h3>
+                <button type="button" onclick="closeQuickHelpModal()" class="w-8 h-8 rounded-full bg-orange-100 text-cocoa-800 font-bold flex items-center justify-center">✕</button>
+            </div>
+            <p class="text-xs text-cocoa-700 leading-relaxed">
+                <b>chill嬲</b> 由 <b>@anyponnie</b> 製作，希望幫情侶喺日常拍拖同鬧情緒時輕鬆降溫、開開心心傾偈：
+            </p>
+            <ul class="bg-white border border-orange-100 rounded-2xl p-3 space-y-1.5 text-xs text-cocoa-800">
+                <li><b>🍜 食咩好：</b>剔除唔想食嘅地雷，隨機抽餐飲提案或「和好甜品模式」。</li>
+                <li><b>🎡 去邊好：</b>精選香港約會好去處、分類搜尋同盲盒約會任務卡。</li>
+                <li><b>🕊️ 吵架緩解：</b>15 分鐘冷靜倒數、10 款破冰和好小遊戲、100 條深度對話題目卡同「和好食咩好」直達。</li>
+            </ul>
+            <button type="button" onclick="closeQuickHelpModal()" class="w-full btn-press bg-peach-400 text-white font-black text-xs py-3 rounded-2xl shadow-cute-peach">
+                明白，返去用！
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const EAT_TAGS = [
+            { id: 'spicy', label: '🌶️ 唔食辣', excludes: ['spicy'] },
+            { id: 'queue', label: '⏳ 唔想排隊', excludes: ['queue'] },
+            { id: 'tamjai', label: '🍜 唔食譚仔/米線', excludes: ['tamjai'] },
+            { id: 'fastfood', label: '🍔 唔食快餐', excludes: ['fastfood'] },
+            { id: 'heavy', label: '🔥 唔想太熱氣/油膩', excludes: ['heavy'] },
+            { id: 'expensive', label: '💸 預算$150以下', excludes: ['expensive'] },
+            { id: 'no_jp', label: '🍣 唔食日本菜', excludes: ['jp'] },
+            { id: 'no_kr', label: '🥘 唔食韓國菜', excludes: ['kr'] },
+            { id: 'no_west', label: '🍝 唔食西餐/Cafe', excludes: ['west'] },
+            { id: 'no_hotpot', label: '🍲 唔食打邊爐/燒肉', excludes: ['hotpot'] },
+            { id: 'no_street', label: '🍢 唔想掃街企喺度食', excludes: ['street'] },
+            { id: 'comfort_sweet', label: '🍰 和好甜品／治癒系', requiresComfort: true }
+        ];
+
+        const FOOD_IDEAS = [
+            {
+                name: '樓上文青打卡 Cafe',
+                emoji: '☕',
+                desc: '環境舒服有冷氣，有 All Day Breakfast、意粉同精品咖啡甜品，最適合慢慢傾偈！',
+                budget: '$120 - $200 / 人',
+                tags: ['west', 'comfort', 'expensive'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '樓上 Cafe 打卡'
+            },
+            {
+                name: '日式壽司 / 刺身丼飯',
+                emoji: '🍣',
+                desc: '清清地唔油膩，新鮮三文魚海膽丼或者迴轉壽司，快捷又滿足！',
+                budget: '$100 - $220 / 人',
+                tags: ['jp', 'queue'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '日本菜 壽司 丼飯'
+            },
+            {
+                name: '港式惹味大排檔 / 小炒',
+                emoji: '🥘',
+                desc: '鑊氣小炒王、椒鹽鮮魷、薯仔牛柳粒，兩個人叫兩三個餸白飯任裝，超有氣氛！',
+                budget: '$100 - $160 / 人',
+                tags: ['heavy', 'queue'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '大排檔 小炒'
+            },
+            {
+                name: '台式牛肉麵 + 珍珠奶茶',
+                emoji: '🧋',
+                desc: '紅燒牛肉麵配鹽酥雞，再加一人一杯手搖飲品，簡單又幸福嘅一餐。',
+                budget: '$80 - $130 / 人',
+                tags: ['comfort'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '台灣菜 牛肉麵'
+            },
+            {
+                name: '韓式燒肉 / 炸雞啤酒',
+                emoji: '🍗',
+                desc: '專人幫手燒嘅五花腩同牛肋骨，或者半半炸雞配芝士波，食完心情即刻變好！',
+                budget: '$180 - $300 / 人',
+                tags: ['kr', 'hotpot', 'heavy', 'expensive', 'spicy'],
+                districts: ['不限', '港島', '九龍'],
+                query: '韓國菜 燒肉 炸雞'
+            },
+            {
+                name: '港式打邊爐 / 雞煲',
+                emoji: '🍲',
+                desc: '天氣涼定開大冷氣都啱食！手切肥牛、響鈴、粟米餃，慢慢烚慢慢傾。',
+                budget: '$200 - $320 / 人',
+                tags: ['hotpot', 'spicy', 'expensive', 'heavy'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '打邊爐 火鍋 雞煲'
+            },
+            {
+                name: '地道掃街小食 + 糖水之旅',
+                emoji: '🍢',
+                desc: '咖哩魚蛋、燒賣、格仔餅、撈冷麵，掃完街再去食碗楊枝甘露或芋圓！',
+                budget: '$60 - $110 / 人',
+                tags: ['street', 'comfort', 'heavy'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '掃街 小食 糖水'
+            },
+            {
+                name: '越南生牛肉河 / 泰式海南雞',
+                emoji: '🍜',
+                desc: '湯底清甜、春卷香脆，上菜速度快唔使等太耐，性價比極高之選。',
+                budget: '$75 - $125 / 人',
+                tags: [],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '越南菜 泰國菜 海南雞飯'
+            },
+            {
+                name: '浪漫海景 / 特色手工意粉西餐',
+                emoji: '🍝',
+                desc: '黑松露野菌意粉、牛扒配 Tiramisu，儀式感滿滿，適合紀念日或者氹另一半！',
+                budget: '$220 - $400 / 人',
+                tags: ['west', 'expensive', 'comfort', 'queue'],
+                districts: ['不限', '港島', '九龍'],
+                query: '西餐 手工意粉 海景餐廳'
+            },
+            {
+                name: '港式茶餐廳 / 冰室常餐',
+                emoji: '🥪',
+                desc: '沙嗲牛肉麵、炒滑蛋多士、紅豆冰，香港人最熟悉嘅 comfort food，快靚正！',
+                budget: '$55 - $85 / 人',
+                tags: ['fastfood'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '冰室 茶餐廳'
+            },
+            {
+                name: '日式拉麵 / 沾麵專門店',
+                emoji: '🍥',
+                desc: '濃郁豚骨湯底或者魚介沾麵，加隻溏心蛋，簡簡單單食完去行街。',
+                budget: '$95 - $145 / 人',
+                tags: ['jp', 'queue'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '日式拉麵 沾麵'
+            },
+            {
+                name: '港式糖水鋪 / 班戟甜品屋',
+                emoji: '🍧',
+                desc: '專攻甜品！芒果班戟、心太軟、芝麻糊湯圓，用甜味治癒一切唔開心！',
+                budget: '$50 - $95 / 人',
+                tags: ['comfort'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '甜品 糖水 班戟'
+            },
+            {
+                name: '中式點心 / 粵菜酒樓',
+                emoji: '🥟',
+                desc: '蝦餃、燒賣、叉燒包、流沙包配靚茶，一籠籠慢慢揀，傾偈食嘢都好有儀式感！',
+                budget: '$90 - $170 / 人',
+                tags: ['comfort', 'queue'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '點心 粵菜 酒樓'
+            },
+            {
+                name: '日式串燒 / 居酒屋小食',
+                emoji: '🍢',
+                desc: '明太子雞翼、免治雞肉棒、芝士年糕配特飲，夜晚坐低傾下心事好有氣氛！',
+                budget: '$150 - $260 / 人',
+                tags: ['jp', 'heavy', 'expensive'],
+                districts: ['不限', '港島', '九龍'],
+                query: '日式串燒 居酒屋'
+            },
+            {
+                name: '越式湯河 / 越式法包',
+                emoji: '🥖',
+                desc: '香脆越式法包加惹味生牛肉河，醒胃又唔會太膩，快靚正之選！',
+                budget: '$70 - $115 / 人',
+                tags: [],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '越南菜 越式法包 牛肉河'
+            },
+            {
+                name: '泰式咖哩 / 船麵 / 芒果糯米飯',
+                emoji: '🍛',
+                desc: '黃咖哩配蒜蓉包、酸辣船麵或者香甜芒果糯米飯，味道夠晒豐富！',
+                budget: '$95 - $165 / 人',
+                tags: ['spicy', 'heavy'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '泰國菜 咖哩 船麵'
+            },
+            {
+                name: '譚仔 / 三哥 / 酸辣米線',
+                emoji: '🥣',
+                desc: '自選辣度同配料，土匪雞翼、蒜泥白肉加碗米線，香港人經典 Comfort Food！',
+                budget: '$50 - $85 / 人',
+                tags: ['tamjai', 'spicy'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '米線 酸辣米線'
+            },
+            {
+                name: '手工漢堡 / 美式快餐店',
+                emoji: '🍔',
+                desc: '多汁牛肉漢堡配脆薯餅或洋蔥圈，食落夠晒滿足，啱晒想簡單食餐好嘢！',
+                budget: '$85 - $145 / 人',
+                tags: ['fastfood', 'west', 'heavy'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '手工漢堡 漢堡包'
+            },
+            {
+                name: '日式咖哩蛋包飯 / 豬扒飯',
+                emoji: '🍳',
+                desc: '滑嫩蛋包飯淋上香濃咖哩或者炸豬扒，份量足又好食，食完超有幸福感！',
+                budget: '$85 - $135 / 人',
+                tags: ['jp', 'heavy', 'comfort'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '日式咖哩 蛋包飯'
+            },
+            {
+                name: '素食 / 輕食沙律 Bowls',
+                emoji: '🥗',
+                desc: '牛油果、藜麥、烤蔬菜同健康穀物碗，食完零負擔，啱晒想清腸胃或者怕熱氣！',
+                budget: '$95 - $155 / 人',
+                tags: ['west'],
+                districts: ['不限', '港島', '九龍'],
+                query: '素食 沙律 輕食'
+            },
+            {
+                name: '港式車仔麵自選配料',
+                emoji: '🥢',
+                desc: '蘿蔔、豬皮、魚蛋、雞翼尖配秘製辣汁或咖哩汁，自己配搭最啱口味！',
+                budget: '$55 - $90 / 人',
+                tags: ['tamjai', 'spicy', 'heavy'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '車仔麵'
+            },
+            {
+                name: '西式薄餅 / 意粉聚餐小店',
+                emoji: '🍕',
+                desc: '即焗薄餅、卡邦尼意粉或者焗飯，兩個人一齊 share 食物特別有默契！',
+                budget: '$130 - $220 / 人',
+                tags: ['west', 'comfort'],
+                districts: ['不限', '港島', '九龍', '新界'],
+                query: '薄餅 意粉 意大利菜'
+            }
+        ];
+
+        const DATE_CATEGORIES = [
+            '全部',
+            '落雨室內之選',
+            '浪漫日落夜景',
+            '離島/郊遊',
+            '文青打卡/市集',
+            '手作體驗/工作坊'
+        ];
+
+        const DATE_SPOTS = [
+            { title: '尖沙咀藝術館 / 太空館 / 科學館', area: '九龍 · 尖沙咀', category: '落雨室內之選', budget: '免費 - $30', emoji: '🔭', tip: '落雨唔想行商場嘅好去處，有冷氣又可以慢慢行、影相同玩互動展品。' },
+            { title: '貓 Cafe 治癒撸貓', area: '港島 / 九龍多區', category: '落雨室內之選', budget: '$80 - $150', emoji: '🐱', tip: '坐低飲杯嘢、同貓貓玩下，氣氛輕鬆，落雨天或者想放鬆都好啱。' },
+            { title: "北角 Bun's 2020 室內滾軸溜冰場", area: '港島 · 北角', category: '落雨室內之選', budget: '$150 - $220', emoji: '🛼', tip: '室內復古燈光場地，一齊踩滾軸溜冰或者影相打卡都好有活力。' },
+            { title: 'EpicLand 歷奇王國室內遊樂場', area: '新界 · 愉景灣', category: '落雨室內之選', budget: '$200+', emoji: '🛝', tip: '室內滑梯同攀爬設施齊全，落雨都可以一齊放電笑下。' },
+            { title: '荔枝角 VR 電競體驗館', area: '九龍 · 荔枝角', category: '落雨室內之選', budget: '$180 - $280', emoji: '🥽', tip: '戴上 VR 眼鏡一齊組隊玩遊戲，考驗默契又好玩。' },
+            { title: '主題密室逃脫大挑戰', area: '旺角 / 銅鑼灣 / 尖沙咀', category: '落雨室內之選', budget: '$150 - $220', emoji: '🔐', tip: '一齊搵線索解謎，互相合作搵出路，好有投入感。' },
+            { title: '油麻地百老匯電影中心睇文藝戲', area: '九龍 · 油麻地', category: '落雨室內之選', budget: '$100 - $180', emoji: '🎬', tip: '睇完戲再去隔離書店 Cafe 坐低飲嘢傾下感受。' },
+            { title: '卑路乍灣海濱長廊睇日落', area: '港島 · 堅尼地城', category: '浪漫日落夜景', budget: '免費', emoji: '🌅', tip: '買杯嘢飲坐喺海邊吹風睇日落，氣氛舒服又寫意。' },
+            { title: '太平山山頂睇夜景', area: '港島 · 中環山頂', category: '浪漫日落夜景', budget: '$80 - $150', emoji: '🌃', tip: '搭山頂纜車上去望維港夜景，夜晚吹住山風傾偈好浪漫。' },
+            { title: '西九文化區海邊野餐', area: '九龍 · 西九龍', category: '浪漫日落夜景', budget: '$80 - $150', emoji: '🧺', tip: '帶張野餐墊同小食，對住海景吹風傾偈，仲可以順便行 M+。' },
+            { title: '下白泥睇日落「天空之鏡」', area: '新界 · 元朗流浮山', category: '浪漫日落夜景', budget: '$40', emoji: '🪞', tip: '退潮時泥灘會倒映晚霞，記得夾好日落同潮汐時間。' },
+            { title: '石澳情人橋 + 彩色小屋打卡', area: '港島 · 石澳', category: '浪漫日落夜景', budget: '$50 - $100', emoji: '🌉', tip: '行下情人橋同村內七彩小屋，影相打卡好有度假 feel。' },
+            { title: '汀九橋海濱睇浪漫夜景', area: '新界 · 荃灣汀九', category: '浪漫日落夜景', budget: '免費', emoji: '🌉', tip: '喺海邊望住發光嘅汀九橋，靜靜地吹風傾偈幾舒服。' },
+            { title: '長洲食大魚蛋 + 芒果糯米糍', area: '離島 · 長洲', category: '離島/郊遊', budget: '$100 - $180', emoji: '🍡', tip: '坐船入長洲行北眺亭、吹海風同掃街，輕鬆一日遊。' },
+            { title: '梅窩 / 坪洲 / 南丫島跳島遊', area: '離島', category: '離島/郊遊', budget: '$100 - $200', emoji: '⛴️', tip: '節奏慢好多，適合想放空、行下小路同食地道小食。' },
+            { title: '元朗菠蘿園餵草泥馬', area: '新界 · 元朗錦田', category: '離島/郊遊', budget: '$150 - $250', emoji: '🦙', tip: '近距離餵羊駝同影相，仲有新鮮菠蘿包同菠蘿冰食。' },
+            { title: '大美督踩鴨仔船 + 燒嘢食', area: '新界 · 大埔', category: '離島/郊遊', budget: '$150 - $250', emoji: '🦆', tip: '踩水上單車睇日落，夜晚再去附近燒烤場一齊燒嘢食。' },
+            { title: '迪欣湖踩單車玩腳踏船', area: '新界 · 欣澳', category: '離島/郊遊', budget: '$100 - $180', emoji: '🚣', tip: '環境開揚舒服，租架雙人單車或者腳踏船慢慢踩。' },
+            { title: '城門水塘白千層森林漫步', area: '新界 · 荃灣', category: '離島/郊遊', budget: '$20', emoji: '🌲', tip: '路線相對易行，綠樹成蔭，適合想親近大自然又唔想太辛苦。' },
+            { title: '南豐紗廠行街打卡', area: '新界 · 荃灣', category: '文青打卡/市集', budget: '$50 - $150', emoji: '🧶', tip: '有好多本地手作小店、展覽同 Cafe，行街影相都好啱。' },
+            { title: '中環大館文青深度遊', area: '港島 · 中環', category: '文青打卡/市集', budget: '免費 - $150', emoji: '🏛️', tip: '歷史建築配展覽，夜晚亮燈後氣氛特別好。' },
+            { title: '港島「叮叮」電車河漫遊', area: '港島 · 堅尼地城至筲箕灣', category: '文青打卡/市集', budget: '$6', emoji: '🚋', tip: '坐上層慢慢搖，睇住街景吹風，平靚正又有情調。' },
+            { title: '荔枝角 D2 Place 週末市集', area: '九龍 · 荔枝角', category: '文青打卡/市集', budget: '$50 - $150', emoji: '🎪', tip: '週末經常有文創市集可以行下尋寶，再去天台花園坐下。' },
+            { title: '影韓式貼紙相（人生四格）', area: '旺角 / 銅鑼灣 / 尖沙咀', category: '文青打卡/市集', budget: '$60 - $100', emoji: '📸', tip: '戴上搞笑頭飾影幾張連拍，留低開心一刻。' },
+            { title: '自助烘焙店一齊整蛋糕', area: '九龍 / 港島多區', category: '手作體驗/工作坊', budget: '$200 - $350', emoji: '🎂', tip: '跟住步驟一齊整甜品，整完仲有得食同影相打卡。' },
+            { title: '合味道紀念館整專屬杯麵', area: '九龍 · 尖沙咀中港城', category: '手作體驗/工作坊', budget: '$60 - $120', emoji: '🍜', tip: '自己畫杯麵包裝同揀湯底配料，好玩又有紀念價值。' },
+            { title: '整地氈 (Tufting) / 情侶銀戒工作坊', area: '觀塘 / 旺角 / 銅鑼灣', category: '手作體驗/工作坊', budget: '$300+', emoji: '💍', tip: '親手整一件屬於你哋嘅手作紀念品，專心整嘅時候都好治癒。' },
+            { title: '西九龍 M+ 博物館睇展', area: '九龍 · 西九龍', category: '文青打卡/市集', budget: '$120', emoji: '🖼️', tip: '視覺藝術展品夠晒豐富，行完再出面海邊散步影相都好舒服。' },
+            { title: '香港故宮文化博物館行展', area: '九龍 · 西九龍', category: '文青打卡/市集', budget: '$50 - $120', emoji: '🏺', tip: '室內環境寬敞又有冷氣，可以慢慢睇文物同建築細節。' },
+            { title: 'PMQ 元創方逛小店與展覽', area: '港島 · 中環', category: '文青打卡/市集', budget: '$50 - $150', emoji: '🎨', tip: '集合本地設計小店同畫廊，行下睇下手作，累咗就坐低飲杯嘢。' },
+            { title: '深水埗文青 Cafe 同手作小店遊', area: '九龍 · 深水埗', category: '文青打卡/市集', budget: '$80 - $160', emoji: '☕', tip: '新舊交融嘅街道好有味道，搵間特色 Cafe 坐低傾偈影相。' },
+            { title: '灣仔藍屋建築群與利東街漫步', area: '港島 · 灣仔', category: '文青打卡/市集', budget: '免費 - $100', emoji: '🏮', tip: '由歷史建築行去利東街，夜晚燈飾亮起時氣氛特別浪漫。' },
+            { title: '紅磡海濱長廊睇日落與維港', area: '九龍 · 紅磡', category: '浪漫日落夜景', budget: '免費', emoji: '🌇', tip: '人流相對冇咁迫，喺海邊望住對岸港島線同日落好寫意。' },
+            { title: '觀塘海濱花園吹風散步', area: '九龍 · 觀塘', category: '浪漫日落夜景', budget: '免費', emoji: '🌃', tip: '夜晚燈光靚又開揚，買杯嘢飲坐喺木平台傾下心事幾舒服。' },
+            { title: '啟德郵輪碼頭空中花園睇日落', area: '九龍 · 啟德', category: '浪漫日落夜景', budget: '免費', emoji: '✈️', tip: '天台草坪夠晒開揚，黃昏時睇住日落同海景好放鬆。' },
+            { title: '將軍澳海濱公園踩單車睇日落', area: '新界 · 將軍澳', category: '浪漫日落夜景', budget: '$60 - $120', emoji: '🚲', tip: '沿海單車徑好平穩，踩住單車吹海風睇日落好有青春感。' },
+            { title: '機場維修區尾睇飛機升降日落', area: '離島 · 赤鱲角', category: '浪漫日落夜景', budget: '免費 - $50', emoji: '🛫', tip: '睇住飛機升降配埋咸蛋黃日落，畫面好治癒又有電影感。' },
+            { title: '青衣東北公園海濱散步', area: '新界 · 青衣', category: '浪漫日落夜景', budget: '免費', emoji: '🌊', tip: '望住藍巴勒海峽同橋景，環境寧靜，啱晒想靜靜地陪住對方。' },
+            { title: '大埔海濱公園睇日落', area: '新界 · 大埔', category: '浪漫日落夜景', budget: '免費 - $30', emoji: '🌅', tip: '公園面積大又多樹蔭，黃昏散步睇住天色慢慢變靚好舒服。' },
+            { title: '屯門黃金海岸沙灘散步', area: '新界 · 屯門', category: '浪漫日落夜景', budget: '免費 - $100', emoji: '🏖️', tip: '行下沙灘、吹海風，再去附近食餐嘢或者飲杯嘢，節奏慢好多。' },
+            { title: '西貢橋咀洲行山與沙灘漫步', area: '新界 · 西貢', category: '離島/郊遊', budget: '$50 - $120', emoji: '🏝️', tip: '搭街渡好快就到，水清沙幼又可以行下連島沙洲，影相好靚。' },
+            { title: '塔門草原睇海放空', area: '新界 · 西貢北', category: '離島/郊遊', budget: '$80 - $150', emoji: '🌿', tip: '大片草地望住無敵大海，坐低吹風放空，成個人即刻叉滿電。' },
+            { title: '東龍島行海岸線與食小食', area: '新界 · 西貢東龍洲', category: '離島/郊遊', budget: '$80 - $150', emoji: '⛰️', tip: '海蝕洞同海崖景觀好壯麗，行完再食碗地道小食補充體力。' },
+            { title: '昂坪 360 纜車與天壇大佛遊', area: '離島 · 大嶼山昂坪', category: '離島/郊遊', budget: '$180 - $280', emoji: '🚡', tip: '坐纜車俯瞰山海景色，去到昂坪市集行下同食素食小食。' },
+            { title: '大澳漁村棚屋與食茶果', area: '離島 · 大嶼山大澳', category: '離島/郊遊', budget: '$80 - $150', emoji: '🏘️', tip: '充滿漁村特色嘅棚屋同小橋，試下蝦豬餅、魚蛋同茶果。' },
+            { title: '嘉道理農場親近大自然', area: '新界 · 大埔林錦公路', category: '離島/郊遊', budget: '$50', emoji: '🍃', tip: '山林環境清新，一齊行下山徑、睇植物同動物，好寫意。' },
+            { title: '香港動植物公園輕鬆散步', area: '港島 · 中環半山', category: '落雨室內之選', budget: '免費', emoji: '🦜', tip: '位於市中心半山，地方唔算太大但綠意盎然，輕鬆行下傾偈好啱。' },
+            { title: '銅鑼灣 / 旺角夾公仔與遊戲機中心', area: '銅鑼灣 / 旺角', category: '落雨室內之選', budget: '$80 - $180', emoji: '🧸', tip: '一齊夾公仔、打機或者投籃，輸贏都笑得出，氣氛好輕鬆。' },
+            { title: '大型商場溜冰場踩冰', area: '九龍塘 / 尖沙咀 / 銅鑼灣', category: '落雨室內之選', budget: '$120 - $220', emoji: '⛸️', tip: '室內有冷氣又好玩，扶住一齊踩冰，互動感十足。' },
+            { title: '桌遊 Cafe / Boardgame 放鬆局', area: '旺角 / 銅鑼灣 / 尖沙咀', category: '落雨室內之選', budget: '$80 - $150', emoji: '🎲', tip: '落雨天坐低玩兩三局合作或輕鬆桌遊，唔使怕悶又唔怕淋雨。' },
+            { title: '香薰蠟燭 / 擴香石手作工作坊', area: '觀塘 / 尖沙咀 / 中環', category: '手作體驗/工作坊', budget: '$200 - $320', emoji: '🕯️', tip: '一齊揀鍾意嘅香味調配蠟燭，整完拎返屋企點起嚟好有紀念價值。' },
+            { title: '皮革卡套 / 匙扣手作體驗', area: '深水埗 / 觀塘 / 銅鑼灣', category: '手作體驗/工作坊', budget: '$220 - $360', emoji: '👜', tip: '親手敲字、縫線整一份實用小皮具，送畀對方做手信好有心思。' },
+            { title: '手沖咖啡 / 意式甜品拉花體驗', area: '九龍 / 港島多區', category: '手作體驗/工作坊', budget: '$200 - $350', emoji: '☕', tip: '一齊學沖咖啡或者整甜品，成個過程香噴噴又好玩。' }
+        ];
+
+        const BLIND_BOX_TASKS = [
+            '今日由抽中呢張卡嘅人帶路，另一半全程笑住跟住行！',
+            '去到目的地後，幫對方影至少 3 張自然又靚嘅合照！',
+            '今日行路盡量拖實手，一齊開開心心享受拍拖時間！',
+            '買一樣對方鍾意嘅小食或者飲品，一齊開心 share！'
+        ];
+
+        const COMFORT_WORDINGS = {
+            stage1: [
+                { msg: '「而家個心仲有啲忟或者委屈都好正常，唔使急住逼自己即刻想通。」', sub: '先慢慢吸啖氣、放低個 Mon 抖一抖，你嘅感受係值得被好好照顧嘅。' },
+                { msg: '「嘈交嗰陣講出嚟嘅氣話未必係真心，先畀大家少少空間降溫。」', sub: '停一停唔係輸，而係保護大家唔好講出令彼此後悔嘅說話。' },
+                { msg: '「你已經好努力去面對呢份情緒啦，先錫返自己一下，唔好太責怪自己。」', sub: '等個心平靜少少，先至更容易聽見大家真正想講嘅嘢。' }
+            ],
+            stage2: [
+                { msg: '「呼吸慢慢順返少少未？試下諗返：其實大家最想嘅都係一齊開心。」', sub: '分清楚「件事本身」同「頭先嘅情緒」，唔使急住分邊個啱邊個錯。' },
+                { msg: '「有啲委屈講出口之前，可以先問自己：我而家最需要嘅係咩？」', sub: '係一個抱抱、一句坦白，定係一齊去食餐舒服嘅嘢？' },
+                { msg: '「大家只係一時唔夾或者太攰，唔代表唔錫對方。」', sub: '慢慢放低防備，和好從來都係一齊行返前一步。' }
+            ],
+            stage3: [
+                { msg: '「就快夠 15 分鐘啦，準備好嘅話，用最溫柔嘅語氣開聲好唔好？」', sub: '可以揀一個破冰小遊戲，或者抽一條深度對話題目慢慢傾。' },
+                { msg: '「記住：我哋係一齊解決問題嘅隊友，唔係要拗贏對方。」', sub: '一句溫柔嘅開頭，往往可以令成件事甜返晒出嚟。' },
+                { msg: '「冷靜完再出發，希望你哋都可以開開心心、甜甜蜜蜜 💕」', sub: '慢慢傾、用心聽，你哋一定可以夾得更加舒服。' }
+            ]
+        };
+
+        const ICEBREAKER_GAMES = [
+            { id: 'song_mood_guess', label: '🎵 隔空估歌／分享一首而家心情歌', emoji: '🎵', title: '隔空估歌／分享一首代表而家想和好嘅歌', rule: '就算唔喺身邊都可以一齊玩！各自 Send 一首歌畀對方，估下對方揀呢首歌係咩意思，或者一齊聽住同一首歌慢慢降溫。', happyPrompt: '🎵 唔喺身邊都一齊玩估歌破冰啦！聽下呢首，估下我而家想同你講咩，一齊開開心心 💕' },
+            { id: 'truth_or_sweet', label: '🎲 隔空真心話或甜言蜜語抽籤', emoji: '🎲', title: '隔空真心話或甜言蜜語二揀一', rule: '隔住個 Mon 都可以玩！輪流揀「真心話」或者「甜言蜜語」，喺 WhatsApp 答一句最真實又窩心嘅說話，唔准講晦氣話！', happyPrompt: '🎲 隔空真心話或甜言蜜語破冰啦！你想答真心話定聽甜言蜜語？一齊開開心心 💕' },
+            { id: 'three_compliments', label: '🌟 輪流講 3 個讚美', emoji: '🌟', title: '輪流講出對方 3 個可愛／叻嘅地方', rule: '一人講一句讚美對方嘅小優點或者今日可愛嘅地方，輪流講夠 3 句，唔准講負面嘢，專注搵返大家嘅好。', happyPrompt: '🌟 今日我哋輪流講 3 個對方可愛／叻嘅地方，一齊開開心心甜返出嚟 💕' },
+            { id: 'emoji_story', label: '🎭 3 個 Emoji 講今日心情', emoji: '🎭', title: '用 3 個 Emoji 講出而家想和好嘅心情', rule: '唔使打長文，各自揀 3 個 Emoji Send 畀對方代表而家嘅心情同想和好嘅心意，簡單又冇壓力。', happyPrompt: '🎭 唔使講咁多大道理，我用 3 個 Emoji 搵你和好先：🥺🕊️💕 一齊開開心心啦！' },
+            { id: 'slow_hug', label: '🫂 15 秒靜靜抱抱', emoji: '🫂', title: '15 秒靜靜抱抱叉電儀式', rule: '企埋一齊或者坐低，唔急住講道理，畀彼此一個 15 秒嘅溫柔抱抱，感受下對方嘅溫度同陪伴。', happyPrompt: '🫂 唔講咁多啦，畀我攬 15 秒先，希望我哋都可以開開心心 💕' },
+            { id: 'sweet_treat_vote', label: '🍨 甜品／飲品二揀一', emoji: '🍨', title: '二揀一破冰：凍定熱／甜定鹹？', rule: '出兩款飲品或者甜品畀對方揀（例如：珍珠奶茶定凍檸茶／班戟定糖水），揀完一齊去買或者去食！', happyPrompt: '🍨 二揀一破冰時間：你想飲凍嘢定食甜品？揀完一齊開開心心去歎下 💕' },
+            { id: 'voice_note_say_hi', label: '🎙️ 隔空錄音笑一聲／講句早晨或錫返你', emoji: '🎙️', title: '隔空錄音笑一聲／講句溫柔說話', rule: '唔喺對方身邊都可以即刻破冰！Send 一段 3 秒錄音畀對方，笑一聲或者講句「錫返你／唔好嬲啦」，聽把聲最易軟化！', happyPrompt: '🎙️ 隔住個 Mon 都Send段錄音畀你，聽下把聲笑返出嚟，一齊開開心心 💕' },
+            { id: 'hand_squeeze', label: '🤝 拖手捏一下暗號', emoji: '🤝', title: '拖手輕捏一下「我喺度」暗號', rule: '坐埋一齊嗰陣拖住對方隻手，輕輕捏兩下代表「我仲好錫你、想同你一齊開心」，唔使急住講長篇大論。', happyPrompt: '🤝 拖住手捏兩下，代表我好錫你，希望我哋快啲開開心心返 💕' },
+            { id: 'best_memory', label: '📸 搵一張最甜合照', emoji: '📸', title: '一齊睇返一張最開心／最搞笑嘅合照', rule: '喺相簿度揀一張以前一齊笑得好開心嘅相，望住傾返嗰日發生咩事，重溫返甜甜蜜蜜嘅感覺。', happyPrompt: '📸 望住我哋以前一齊笑得好開心嘅相，希望我哋日日都咁開心 💕' },
+            { id: 'one_wish_tonight', label: '✨ 今晚 1 個開心小願望', emoji: '✨', title: '各自許 1 個今晚想一齊做嘅開心小願望', rule: '每人講一個今晚想一齊做嘅簡單開心事（例如：散步吹風、食宵夜、睇套輕鬆片），一齊完成佢！', happyPrompt: '✨ 今晚各自許 1 個開心小願望一齊完成佢，希望我哋甜甜蜜蜜 💕' }
+        ];
+
+        const DEEP_TALK_THEMES = ['全部', '理解彼此感受', '日常相處與底線', '未來與共同願景'];
+
+        const DEEP_TALK_BASE_QUESTIONS = [
+            { theme: '理解彼此感受', question: '當我哋意見唔合嗰陣，你最希望我點樣陪你，先可以令大家快啲開心返？', guide: '💡 傾偈小貼士：用輕鬆溫柔嘅語氣講出大家需要嘅陪伴方式。' },
+            { theme: '理解彼此感受', question: '喺我哋唔開心嘅時候，邊一句說話或者邊一個舉動最容易令你笑返出嚟？', guide: '💡 傾偈小貼士：搵返屬於你哋嘅開心暗號！' },
+            { theme: '理解彼此感受', question: '當你覺得好攰但又唔想出聲嗰陣，你最想我攬下你、陪坐定係畀少少空間？', guide: '💡 傾偈小貼士：講明需要咩陪伴，唔使估估下。' },
+            { theme: '理解彼此感受', question: '喺我哋之前唔開心嘅時候，其實我有邊一句說話令你覺得最暖？', guide: '💡 傾偈小貼士：記住令對方窩心嘅細節，下次更易和好。' },
+            { theme: '理解彼此感受', question: '嘈交嗰陣，你心入面最驚發生嘅係咩？我可以點樣令你安心啲？', guide: '💡 傾偈小貼士：坦誠講出擔心，大家會更容易明白對方。' },
+            { theme: '理解彼此感受', question: '當我語氣唔好嗰陣，你希望我點樣收返掣，先可以令你舒服返？', guide: '💡 傾偈小貼士：定個溫柔提醒方式，唔會硬碰硬。' },
+            { theme: '理解彼此感受', question: '有冇邊啲時候你覺得自己好似畀人誤會咗？嗰陣你最想聽見咩？', guide: '💡 傾偈小貼士：先聽對方感受，再慢慢解釋件事。' },
+            { theme: '理解彼此感受', question: '當你返工或者返學好唔順心嗰陣，我點做先最幫到你叉電？', guide: '💡 傾偈小貼士：有時淨係聽對方呻下、陪食餐好嘢已經好夠。' },
+            { theme: '理解彼此感受', question: '你覺得我平時有冇忽略咗你某啲細微嘅開心或者委屈？', guide: '💡 傾偈小貼士：用好奇同錫對方嘅心去問，唔係追究。' },
+            { theme: '理解彼此感受', question: '如果我哋今日想用 5 分鐘互相氹返對方開心，你最想收到咩？', guide: '💡 傾偈小貼士：一句讚美、一個抱抱或者一杯凍飲都好甜。' },
+            { theme: '理解彼此感受', question: '你平時係會即刻講出唔開心，定係需要慢慢消化先講得出口？', guide: '💡 傾偈小貼士：尊重各自嘅節奏，唔好逼對方即刻講。' },
+            { theme: '理解彼此感受', question: '當你覺得好委屈嗰陣，你係想我一齊陪你鬧返兩句，定係幫你理性分析？', guide: '💡 傾偈小貼士：問清楚對方想要「共鳴」定「建議」。' },
+            { theme: '理解彼此感受', question: '有冇邊啲小事係你覺得我做咗會令你特別覺得被偏愛？', guide: '💡 傾偈小貼士：情侶之間嘅偏愛係最容易令大家開心嘅事。' },
+            { theme: '理解彼此感受', question: '當我哋冷戰緊嗰陣，你心入面其實最想我同你講邊一句說話？', guide: '💡 傾偈小貼士：破冰唔使好複雜，一句真心話就夠。' },
+            { theme: '理解彼此感受', question: '你覺得我哋平時邊個時刻最容易因為太急或者太攰而產生誤會？', guide: '💡 傾偈小貼士：搵出高危時刻，提早提醒自己放慢腳步。' },
+            { theme: '理解彼此感受', question: '如果我哋可以為對方整一張「開心急救卡」，你張卡上面會寫咩？', guide: '💡 傾偈小貼士：寫低專屬你哋嘅氹人招數。' },
+            { theme: '理解彼此感受', question: '當你覺得冇安全感嗰陣，我點樣做可以最快令你定落嚟？', guide: '💡 傾偈小貼士：直接比到安心感，比講道理更有用。' },
+            { theme: '理解彼此感受', question: '你覺得我哋平時笑得最多係喺咩時候？點樣可以成日保持呢份開心？', guide: '💡 傾偈小貼士：多製造笑聲，感情自然更輕鬆。' },
+            { theme: '理解彼此感受', question: '有冇邊一件事你一直想同我分享，但驚我唔明或者覺得唔重要而冇講？', guide: '💡 傾偈小貼士：喺你哋度，所有小事都值得被聽見。' },
+            { theme: '理解彼此感受', question: '當我哋和好嗰一刻，你最鍾意我哋點樣做個圓滿句號？', guide: '💡 傾偈小貼士：攬實、食甜品或者講句「錫返你」都好 sweet。' },
+            { theme: '理解彼此感受', question: '你覺得我喺氹你開心呢方面，有冇邊啲隱藏技能未發揮晒？', guide: '💡 傾偈小貼士：用輕鬆玩味嘅語氣一齊發掘新招。' },
+            { theme: '理解彼此感受', question: '當你情緒低落嗰陣，你最唔想聽見邊類說話？', guide: '💡 傾偈小貼士：避開地雷句式，少講一句傷人話就多一分甜。' },
+            { theme: '理解彼此感受', question: '你覺得我哋依家嘅相處氣氛，整體嚟講係舒服定係有啲緊繃？', guide: '💡 傾偈小貼士：誠實檢查一下大家嘅心情溫度。' },
+            { theme: '理解彼此感受', question: '如果我哋今日要互相畀對方一個「好隊友」讚賞，你想讚我邊一樣？', guide: '💡 傾偈小貼士：多啲讚賞，大家都會更開心願意付出。' },
+            { theme: '理解彼此感受', question: '當我哋意見唔同嗰陣，你覺得最緊要嘅係咩？', guide: '💡 傾偈小貼士：記住大家係一齊解決問題，唔係對立。' },
+            { theme: '理解彼此感受', question: '有冇邊啲細微舉動係你覺得我做起嚟特別可愛或者特別錫你？', guide: '💡 傾偈小貼士：講出嚟會令對方甜入心。' },
+            { theme: '理解彼此感受', question: '當你覺得好大壓力嗰陣，我哋一齊做咩最容易令你放低煩惱？', guide: '💡 傾偈小貼士：搵出最適合你哋嘅減壓方式。' },
+            { theme: '理解彼此感受', question: '你覺得我哋喺呢段感情入面，邊方面做得最好、最值得keep住？', guide: '💡 傾偈小貼士：肯定大家嘅優點，繼續發揚光大。' },
+            { theme: '理解彼此感受', question: '如果我哋今晚想靜靜地陪住對方唔講太多嘢，你覺得點樣先最舒服？', guide: '💡 傾偈小貼士：有時安靜陪伴已經係最好嘅安撫。' },
+            { theme: '理解彼此感受', question: '當你覺得自己講錯嘢或者語氣重咗嗰陣，你通常會點樣想修補？', guide: '💡 傾偈小貼士：肯認錯同溫柔修補，係好強大嘅愛。' },
+            { theme: '理解彼此感受', question: '你覺得我哋平時最需要互相提醒嘅一句暖心說話係咩？', guide: '💡 傾偈小貼士：揀一句大家最啱聽嘅日常金句。' },
+            { theme: '理解彼此感受', question: '當你見到我唔開心嗰陣，你心入面通常會諗啲咩？', guide: '💡 傾偈小貼士：互相了解對方嘅在乎，會少好多誤會。' },
+            { theme: '理解彼此感受', question: '有冇邊啲時候你覺得我哋明明好錫對方，但表達出嚟卻有少少唔同？', guide: '💡 傾偈小貼士：明白大家表達愛嘅方式唔同，就唔會亂諗。' },
+            { theme: '理解彼此感受', question: '如果我哋今日要為大家嘅心情打個分，你會畀幾多分？點樣可以再高啲？', guide: '💡 傾偈小貼士：用輕鬆方式 check 下大家嘅狀態。' },
+            { theme: '日常相處與底線', question: '喺日常相處入面，有邊啲小習慣我哋可以一齊夾得舒服啲，令大家相處得更開心？', guide: '💡 傾偈小貼士：大家一齊做隊友，唔係分邊個啱邊個錯。' },
+            { theme: '日常相處與底線', question: '如果下次又開始覺得語氣變重，我哋可唔可以一齊笑住喊「停一停」？', guide: '💡 傾偈小貼士：用輕鬆方式提醒彼此降溫，唔會咁易變硬碰硬。' },
+            { theme: '日常相處與底線', question: '覆 Message 嘅速度同語氣方面，我哋有冇邊啲期望可以一齊講清楚？', guide: '💡 傾偈小貼士：講明忙碌時嘅習慣，唔使估估下。' },
+            { theme: '日常相處與底線', question: '食咩好或者去邊好呢啲日常決定，我哋點樣分擔先最公平又開心？', guide: '💡 傾偈小貼士：可以用埋「食咩好」同「去邊好」抽籤，唔使拗！' },
+            { theme: '日常相處與底線', question: '喺我哋嘅相處入面，邊啲界線或者尊重係最唔可以踩過嘅？', guide: '💡 傾偈小貼士：講清楚底線係為咗大家相處得更長久舒服。' },
+            { theme: '日常相處與底線', question: '當其中一方想自己靜下嗰陣，我哋可以點樣講先唔會令另一半亂諗？', guide: '💡 傾偈小貼士：講明「我好錫你，只係想靜 15 分鐘抖下」就好安心。' },
+            { theme: '日常相處與底線', question: '約會遲到或者臨時改計劃嗰陣，我哋點樣溝通先最唔會令大家唔開心？', guide: '💡 傾偈小貼士：早啲講聲同帶住歉意，大家更易體諒。' },
+            { theme: '日常相處與底線', question: '用電話或者打機／睇劇嘅時候，有冇邊啲時刻你希望大家放低個 Mon 傾下偈？', guide: '💡 傾偈小貼士：定低「專心陪對方」嘅小時間，會 sweet 好多。' },
+            { theme: '日常相處與底線', question: '洗費同請客方面，我哋點樣傾先最自在、最冇壓力？', guide: '💡 傾偈小貼士：坦誠傾舒服嘅方式，大家一齊開心最重要。' },
+            { theme: '日常相處與底線', question: '喺朋友或者屋企人面前，你希望我哋嘅相處係點樣嘅？', guide: '💡 傾偈小貼士：了解彼此喺唔同場合嘅自在程度。' },
+            { theme: '日常相處與底線', question: '如果大家都有少少固執，下次遇到拗撬我哋可以點樣落台階？', guide: '💡 傾偈小貼士：落台階唔係輸，係大家錫對方嘅表現。' },
+            { theme: '日常相處與底線', question: '有冇邊啲舊帳或者已經過去嘅事，我哋可以正式放低唔再提？', guide: '💡 傾偈小貼士：放低舊帳，輕裝上陣先會更開心。' },
+            { theme: '日常相處與底線', question: '每日相處入面，有邊一個小儀式你覺得最值得保留？', guide: '💡 傾偈小貼士：早安晚安、出門前抱抱或者分享日常都好暖。' },
+            { theme: '日常相處與底線', question: '當大家意見唔同嗰陣，你覺得應該即刻傾清楚，定係瞓覺前冷靜下先？', guide: '💡 傾偈小貼士：搵出最適合你哋嘅解決節奏。' },
+            { theme: '日常相處與底線', question: '喺日常生活入面，有冇邊啲小幫手係你覺得特別窩心嘅？', guide: '💡 傾偈小貼士：幫手拎嘢、留啖好食嘅或者問句返到未都好暖。' },
+            { theme: '日常相處與底線', question: '如果大家都要忙一排，我哋可以點樣保持聯繫又唔會太大壓力？', guide: '💡 傾偈小貼士：忙都 send 句開心／掛住你，心入面會暖好多。' },
+            { theme: '日常相處與底線', question: '你覺得我哋平時講笑開玩笑嘅界線喺邊度？', guide: '💡 傾偈小貼士：講笑都要建基於互相尊重同開心。' },
+            { theme: '日常相處與底線', question: '如果有一日大家又唔知食咩好，我哋可唔可以約定用笑住猜包剪揼決定？', guide: '💡 傾偈小貼士：用玩樂方式解決小煩惱，唔會變嘈交。' },
+            { theme: '日常相處與底線', question: '喺日常相處入面，你有冇邊啲小願望係一直想我哋一齊試下？', guide: '💡 傾偈小貼士：由細微嘅新嘗試開始，日常都會變好玩。' },
+            { theme: '日常相處與底線', question: '當我哋有唔同意見嗰陣，點樣講先最容易令大家覺得受尊重？', guide: '💡 傾偈小貼士：語氣柔和、唔標籤對方，溝通會順好多。' },
+            { theme: '日常相處與底線', question: '你覺得我哋而家嘅溝通模式，有冇邊度可以變得更輕鬆？', guide: '💡 傾偈小貼士：少啲猜測，多啲直接溫柔咁講。' },
+            { theme: '日常相處與底線', question: '喺屋企或者出街拍拖嗰陣，有冇邊啲小細節你特別着重？', guide: '💡 傾偈小貼士：留意對方在意嘅小細節，好容易加分。' },
+            { theme: '日常相處與底線', question: '如果大家都有少少脾氣，我哋點樣一齊令氣氛快啲變返甜？', guide: '💡 傾偈小貼士：搵返大家最受落嘅破冰方式。' },
+            { theme: '日常相處與底線', question: '你覺得我哋喺互相照顧呢方面，依家算唔算好夾？', guide: '💡 傾偈小貼士：互相照顧係一段好甜嘅日常。' },
+            { theme: '日常相處與底線', question: '如果我哋定一條「唔講重話」嘅小規矩，你覺得最難係邊部分？', guide: '💡 傾偈小貼士：承認難處，先可以一齊練習做得更好。' },
+            { theme: '日常相處與底線', question: '喺平日忙碌嘅日子入面，我哋點樣抽到少少拍拖時間？', guide: '💡 傾偈小貼士：去街買杯嘢飲散下步都係拍拖。' },
+            { theme: '日常相處與底線', question: '你覺得我哋平時有冇邊啲習慣係可以一齊笑住改一改嘅？', guide: '💡 傾偈小貼士：用笑住傾嘅方式，改習慣都冇咁大壓力。' },
+            { theme: '日常相處與底線', question: '當其中一方覺得唔公平嗰陣，我哋可以點樣一齊搵返平衡？', guide: '💡 傾偈小貼士：坦誠講出感受，一齊搵雙方都舒服嘅做法。' },
+            { theme: '日常相處與底線', question: '你覺得我哋而家嘅相處，有冇邊啲小默契係只有我哋先明？', guide: '💡 傾偈小貼士：數下屬於你哋嘅小默契，會覺得好幸福。' },
+            { theme: '日常相處與底線', question: '如果下次又唔開心，我哋可唔可以約定最遲幾耐一定要和好？', guide: '💡 傾偈小貼士：唔好拖太耐，快啲和好大家先開心。' },
+            { theme: '日常相處與底線', question: '喺日常相處入面，你最希望我哋keep住邊一樣好習慣？', guide: '💡 傾偈小貼士：記住保持令大家舒服嘅好習慣。' },
+            { theme: '日常相處與底線', question: '當我哋一齊做決定嗰陣，點樣先可以做到大家都有份參與又開心？', guide: '💡 傾偈小貼士：一齊商量、互相尊重，決定會更圓滿。' },
+            { theme: '日常相處與底線', question: '你覺得我哋平時喺生活節奏上，係咪可以互相配合得更好？', guide: '💡 傾偈小貼士：一快一慢都可以夾出舒服嘅步調。' },
+            { theme: '未來與共同願景', question: '如果我哋依家可以抽半日放低煩惱，你最想一齊去邊度食好嘢或者影靚相？', guide: '💡 傾偈小貼士：可以順便去「去邊好」或「食咩好」抽個提案！' },
+            { theme: '未來與共同願景', question: '回望我哋一齊行過嘅日子，有邊一件事令你覺得最開心、最 sweet？', guide: '💡 傾偈小貼士：多講開心同感恩嘅事，感情自然更甜。' },
+            { theme: '未來與共同願景', question: '未來一年，你最想同我一齊去邊度旅行或者 staycation？', guide: '💡 傾偈小貼士：一齊幻想下旅行畫面，心情即刻變好。' },
+            { theme: '未來與共同願景', question: '如果我哋將來一齊住，你最希望屋企有咩角落或者氣氛？', guide: '💡 傾偈小貼士：傾下理想生活畫面，好溫馨又期待。' },
+            { theme: '未來與共同願景', question: '去到老嗰陣，你希望我哋嘅相處係點樣嘅？', guide: '💡 傾偈小貼士：希望到時都仲可以一齊笑、一齊食好嘢。' },
+            { theme: '未來與共同願景', question: '下一個節日或者紀念日，你最想我哋點樣簡單又開心咁慶祝？', guide: '💡 傾偈小貼士：唔使好誇張，一齊開心食餐好嘢就夠。' },
+            { theme: '未來與共同願景', question: '有冇邊樣興趣或者新嘢，你一直想同我一齊學或者試下？', guide: '💡 傾偈小貼士：一齊體驗新事物，會多好多共同話題。' },
+            { theme: '未來與共同願景', question: '你覺得我哋未來想成為一對點樣嘅情侶？', guide: '💡 傾偈小貼士：搵出大家最嚮往嘅關係模樣。' },
+            { theme: '未來與共同願景', question: '如果我哋而家列一張「一齊完成 10 件開心事」清單，你第一件想寫咩？', guide: '💡 傾偈小貼士：由最想做嘅一件開始，慢慢打卡。' },
+            { theme: '未來與共同願景', question: '未來遇到大大小小嘅挑戰嗰陣，你希望我哋點樣一齊面對？', guide: '💡 傾偈小貼士：互相撐住、一齊行，咩難關都可以過。' },
+            { theme: '未來與共同願景', question: '你最期待同我一齊過邊一個季節或者天氣？點解？', guide: '💡 傾偈小貼士：吹海風、食糖水定打邊爐都好有畫面。' },
+            { theme: '未來與共同願景', question: '如果我哋有一日去咗好遠嘅地方旅行，你最想同我做咩？', guide: '💡 傾偈小貼士：分享下你心入面最浪漫或者最搞笑嘅畫面。' },
+            { theme: '未來與共同願景', question: '喺我哋嘅未來藍圖入面，你覺得邊一樣係最唔可以缺少嘅？', guide: '💡 傾偈小貼士：笑聲、坦白、陪伴定甜品？講出嚟一齊珍惜。' },
+            { theme: '未來與共同願景', question: '你希望我哋每個月都可以留低咩樣嘅專屬拍拖時光？', guide: '💡 傾偈小貼士：定期留低專屬時間，感情會更穩固。' },
+            { theme: '未來與共同願景', question: '如果我哋將來養寵物或者種植物，你覺得邊樣最啱我哋？', guide: '💡 傾偈小貼士：傾下照顧小生命嘅想像都好有趣。' },
+            { theme: '未來與共同願景', question: '你最想同我一齊試邊一間一直未去過嘅餐廳或者 Cafe？', guide: '💡 傾偈小貼士：記低佢，下次拍拖就可以去試！' },
+            { theme: '未來與共同願景', question: '喺未來嘅日子入面，你最想我繼續陪你做啲咩？', guide: '💡 傾偈小貼士：聽到被需要嘅感覺，會好暖好甜。' },
+            { theme: '未來與共同願景', question: '如果我哋為將來嘅自己寫一句祝福，你會寫咩？', guide: '💡 傾偈小貼士：祝大家永遠開開心心、錫晒對方。' },
+            { theme: '未來與共同願景', question: '你覺得我哋一齊成長嘅過程入面，最珍貴嘅係咩？', guide: '💡 傾偈小貼士：一齊變好、一齊成熟，係好難得嘅緣分。' },
+            { theme: '未來與共同願景', question: '下個週末如果完全唔使趕時間，你最想同我點樣度過？', guide: '💡 傾偈小貼士：慢慢hea、食好嘢或者行下海邊都好正。' },
+            { theme: '未來與共同願景', question: '你心入面最想同我一齊去睇一次嘅風景係咩？', guide: '💡 傾偈小貼士：日落、夜景、海邊定星空都好浪漫。' },
+            { theme: '未來與共同願景', question: '如果我哋將來一齊煮飯，你最想我哋整咩餸或者甜品？', guide: '💡 傾偈小貼士：一齊整嘢食，就算有少少混亂都好開心。' },
+            { theme: '未來與共同願景', question: '你希望我哋喺未來嘅每一年，都可以保持邊一種相處方式？', guide: '💡 傾偈小貼士：搵出最令大家舒服同開心嘅核心方式。' },
+            { theme: '未來與共同願景', question: '如果我哋而家可以許一個情侶小願望，你最想許咩？', guide: '💡 傾偈小貼士：許個大家一齊開開心心、健健康康嘅願望。' },
+            { theme: '未來與共同願景', question: '你覺得我哋一齊行到依家，最令你覺得值得驕傲嘅係咩？', guide: '💡 傾偈小貼士：肯定大家一齊走過嘅每一步。' },
+            { theme: '未來與共同願景', question: '如果我哋未來要搬去一個新環境，你最想附近有啲咩？', guide: '💡 傾偈小貼士：公園、美食、交通方便定海景？一齊傾下。' },
+            { theme: '未來與共同願景', question: '你最期待同我一齊影咩風格嘅合照？', guide: '💡 傾偈小貼士：搞笑、自然、日系定型格都一齊影晒佢。' },
+            { theme: '未來與共同願景', question: '喺我哋嘅未來入面，你覺得最甜嘅日常畫面會係點樣？', guide: '💡 傾偈小貼士：描繪出屬於你哋嘅甜蜜日常。' },
+            { theme: '未來與共同願景', question: '如果我哋有一日去離島或者郊外住一晚，你最想做咩？', guide: '💡 傾偈小貼士：聽海浪、睇日出或者食地道早餐都好chill。' },
+            { theme: '未來與共同願景', question: '你希望我哋喺唔開心完之後，未來可以點樣更快搵返開心？', guide: '💡 傾偈小貼士：每次和好都令大家更錫對方一分。' },
+            { theme: '未來與共同願景', question: '如果我哋而家要定一個「每月開心小約定」，你提議咩？', guide: '💡 傾偈小貼士：定個簡單易做到嘅小約定，每個月都有期待。' },
+            { theme: '未來與共同願景', question: '最後，如果用三個詞語形容你希望我哋未來嘅關係，你會揀邊三個？', guide: '💡 傾偈小貼士：例如「開心、溫柔、長久」——一齊向住呢個方向行！' }
+        ];
+
+        const DEEP_TALK_QUESTIONS = DEEP_TALK_BASE_QUESTIONS.slice(0, 100).map((item, idx) => ({
+            id: idx + 1,
+            theme: item.theme,
+            question: item.question,
+            guide: item.guide
+        }));
+
+        const TOTAL_CALM_SECONDS = 15 * 60;
+
+        let state = {
+            currentTab: 'eat',
+            selectedDistrict: '不限',
+            excludedTagIds: new Set(),
+            forceComfortMode: false,
+            selectedDateCategory: '全部',
+            calmSecondsLeft: TOTAL_CALM_SECONDS,
+            calmInterval: null,
+            phaseInterval: null,
+            isCalmRunning: false,
+            comfortIndexOffset: 0,
+            selectedIcebreakerId: ICEBREAKER_GAMES[0].id,
+            selectedDeepTalkTheme: '全部',
+            currentDeepTalkIndex: 0
+        };
+
+        window.onload = function () {
+            setupDistrictButtons();
+            renderEatTags();
+            renderDateCategories();
+            filterDateSpots();
+            updateCalmTimerUI();
+            renderComfortWording();
+            renderIcebreakerGameButtons();
+            renderIcebreakerGameCard();
+            renderDeepTalkThemeButtons();
+            renderDeepTalkCard();
+        };
+
+        function switchTab(tabName) {
+            state.currentTab = tabName;
+
+            ['eat', 'go', 'sos'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const nav = document.getElementById(`nav-${t}`);
+                nav.classList.remove('bg-peach-100', 'text-peach-500', 'bg-avocado-100', 'text-avocado-500', 'bg-mist-100', 'text-mist-500');
+                nav.classList.add('text-cocoa-700');
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            activeNav.classList.remove('text-cocoa-700');
+
+            if (tabName === 'eat') {
+                activeNav.classList.add('bg-peach-100', 'text-peach-500');
+            } else if (tabName === 'go') {
+                activeNav.classList.add('bg-avocado-100', 'text-avocado-500');
+            } else if (tabName === 'sos') {
+                activeNav.classList.add('bg-mist-100', 'text-mist-500');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-cocoa-900/90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg animate-pop text-center';
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2000);
+        }
+
+        function openQuickHelpModal() {
+            document.getElementById('help-modal').classList.remove('hidden');
+        }
+
+        function closeQuickHelpModal() {
+            document.getElementById('help-modal').classList.add('hidden');
+        }
+
+        function setupDistrictButtons() {
+            const buttons = document.querySelectorAll('.district-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-peach-400', 'text-white', 'border-peach-500');
+                        b.classList.add('bg-cream', 'text-cocoa-700', 'border-orange-100');
+                    });
+                    btn.classList.remove('bg-cream', 'text-cocoa-700', 'border-orange-100');
+                    btn.classList.add('bg-peach-400', 'text-white', 'border-peach-500');
+                    state.selectedDistrict = btn.dataset.district;
+                });
+            });
+        }
+
+        function renderEatTags() {
+            const container = document.getElementById('eat-tags-container');
+            container.innerHTML = '';
+
+            EAT_TAGS.forEach(tag => {
+                const isSelected = state.excludedTagIds.has(tag.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                if (tag.requiresComfort) {
+                    const activeSweet = isSelected || state.forceComfortMode;
+                    btn.className = activeSweet
+                        ? 'text-xs font-black px-3 py-2 rounded-2xl border-2 bg-amber-300 text-cocoa-900 border-amber-400 transition'
+                        : 'text-xs font-bold px-3 py-2 rounded-2xl border-2 bg-cream text-cocoa-700 border-orange-100 hover:border-amber-300 transition';
+                } else {
+                    btn.className = isSelected
+                        ? 'text-xs font-bold px-3 py-2 rounded-2xl border-2 bg-rose-100 text-rose-500 border-rose-300 line-through opacity-80 transition'
+                        : 'text-xs font-bold px-3 py-2 rounded-2xl border-2 bg-cream text-cocoa-700 border-orange-100 hover:border-peach-300 transition';
+                }
+
+                btn.textContent = tag.label;
+                btn.onclick = () => {
+                    if (tag.requiresComfort) {
+                        state.forceComfortMode = !state.forceComfortMode;
+                        if (state.forceComfortMode) {
+                            state.excludedTagIds.add(tag.id);
+                        } else {
+                            state.excludedTagIds.delete(tag.id);
+                        }
+                    } else {
+                        if (state.excludedTagIds.has(tag.id)) {
+                            state.excludedTagIds.delete(tag.id);
+                        } else {
+                            state.excludedTagIds.add(tag.id);
+                        }
+                    }
+                    renderEatTags();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function resetEatFilters() {
+            state.excludedTagIds.clear();
+            state.forceComfortMode = false;
+            renderEatTags();
+            showToast('已重設飲食條件 ✨');
+        }
+
+        function drawFoodResult(preferMakeupSweet = false) {
+            const btn = document.getElementById('btn-draw-eat');
+            btn.classList.add('animate-wiggle');
+            setTimeout(() => btn.classList.remove('animate-wiggle'), 450);
+
+            if (preferMakeupSweet) {
+                state.forceComfortMode = true;
+                state.excludedTagIds.add('comfort_sweet');
+                renderEatTags();
+            }
+
+            const excludedKeywords = [];
+            state.excludedTagIds.forEach(id => {
+                const tagObj = EAT_TAGS.find(t => t.id === id);
+                if (tagObj && tagObj.excludes) {
+                    excludedKeywords.push(...tagObj.excludes);
+                }
+            });
+
+            const needComfort = preferMakeupSweet || state.forceComfortMode;
+
+            let candidates = FOOD_IDEAS.filter(item => {
+                if (state.selectedDistrict !== '不限' && !item.districts.includes(state.selectedDistrict)) {
+                    return false;
+                }
+                for (const ex of excludedKeywords) {
+                    if (item.tags.includes(ex)) return false;
+                }
+                if (needComfort && !item.tags.includes('comfort')) {
+                    return false;
+                }
+                return true;
+            });
+
+            if (candidates.length === 0 && needComfort) {
+                candidates = FOOD_IDEAS.filter(item => item.tags.includes('comfort'));
+            }
+
+            const resultBox = document.getElementById('eat-result-box');
+            resultBox.classList.remove('hidden');
+
+            if (candidates.length === 0) {
+                resultBox.innerHTML = `
+                    <div class="bg-white border-2 border-rose-200 rounded-3xl p-5 text-center shadow-card animate-pop space-y-2.5">
+                        <div class="text-4xl">🥺</div>
+                        <h3 class="text-sm font-black text-cocoa-900">條件揀得太嚴格啦，搵唔到完全符合嘅選項！</h3>
+                        <p class="text-xs text-cocoa-700">試下重設部分「唔想食」條件，或者撳「和好甜品模式」搵甜品坐下。</p>
+                        <button type="button" onclick="resetEatFilters()" class="btn-press bg-peach-400 text-white font-black text-xs px-4 py-2 rounded-xl">
+                            一鍵重設條件
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+            const areaLabel = state.selectedDistrict === '不限' ? '香港' : state.selectedDistrict;
+            const openRiceUrl = `https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(areaLabel + ' ' + chosen.query)}`;
+            const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(areaLabel + ' ' + chosen.query)}`;
+
+            resultBox.innerHTML = `
+                <div class="bg-white border-2 border-peach-300 rounded-3xl p-5 shadow-soft animate-pop space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-black ${needComfort ? 'bg-amber-200 text-cocoa-900' : 'bg-peach-100 text-peach-500'} px-3 py-1 rounded-full">
+                            ${needComfort ? '🍰 和好甜品／治癒提案' : '🎲 為你哋抽出'}
+                        </span>
+                        <span class="text-xs font-bold text-cocoa-700">📍 ${state.selectedDistrict}</span>
+                    </div>
+
+                    <div class="text-center py-1">
+                        <div class="text-5xl mb-2">${chosen.emoji}</div>
+                        <h3 class="text-lg font-black text-cocoa-900">${chosen.name}</h3>
+                        <span class="inline-block mt-1 text-xs font-bold bg-cream border border-orange-100 text-cocoa-700 px-3 py-0.5 rounded-full">
+                            💰 參考預算：${chosen.budget}
+                        </span>
+                        <p class="text-xs text-cocoa-700 mt-2.5 leading-relaxed bg-cream border border-orange-100 rounded-2xl p-3 text-left">
+                            ${chosen.desc}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="${openRiceUrl}" target="_blank" rel="noopener noreferrer" class="btn-press bg-amber-300 hover:bg-amber-400 text-cocoa-900 font-black text-xs py-3 rounded-2xl text-center">
+                            🍚 OpenRice 搜尋
+                        </a>
+                        <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-press bg-avocado-400 hover:bg-avocado-500 text-white font-black text-xs py-3 rounded-2xl text-center">
+                            📍 Google Maps 搵路
+                        </a>
+                    </div>
+
+                    <button type="button" onclick="drawFoodResult(${needComfort})" class="w-full text-xs font-bold text-peach-500 pt-1 hover:underline">
+                        🔄 唔啱心水？再抽一次
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderDateCategories() {
+            const container = document.getElementById('date-categories');
+            container.innerHTML = '';
+
+            DATE_CATEGORIES.forEach(cat => {
+                const active = state.selectedDateCategory === cat;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = active
+                    ? 'shrink-0 text-xs font-black px-3.5 py-2 rounded-2xl bg-avocado-400 text-white border-2 border-avocado-500 transition'
+                    : 'shrink-0 text-xs font-bold px-3.5 py-2 rounded-2xl bg-white text-cocoa-700 border-2 border-avocado-100 hover:border-avocado-300 transition';
+                btn.textContent = cat;
+                btn.onclick = () => {
+                    state.selectedDateCategory = cat;
+                    renderDateCategories();
+                    filterDateSpots();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function filterDateSpots() {
+            const keyword = document.getElementById('date-search-input').value.trim().toLowerCase();
+            const grid = document.getElementById('date-spots-grid');
+
+            const filtered = DATE_SPOTS.filter(spot => {
+                const matchCat = state.selectedDateCategory === '全部' || spot.category === state.selectedDateCategory;
+                const matchKey = !keyword ||
+                    spot.title.toLowerCase().includes(keyword) ||
+                    spot.area.toLowerCase().includes(keyword) ||
+                    spot.tip.toLowerCase().includes(keyword);
+                return matchCat && matchKey;
+            });
+
+            document.getElementById('date-count-badge').textContent = filtered.length;
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="bg-white border-2 border-avocado-100 rounded-3xl p-5 text-center text-xs text-cocoa-700">
+                        搵唔到符合嘅好去處，試下轉個分類或者清空搜尋字眼。
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(spot => {
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('香港 ' + spot.title)}`;
+                const card = document.createElement('div');
+                card.className = 'bg-white border-2 border-avocado-100 rounded-3xl p-4 shadow-card space-y-2.5';
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-avocado-50 border border-avocado-200 flex items-center justify-center text-2xl shrink-0">
+                            ${spot.emoji}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="text-[10px] font-black bg-avocado-100 text-avocado-500 px-2 py-0.5 rounded-full">${spot.category}</span>
+                                <span class="text-[10px] font-bold text-cocoa-700/75">📍 ${spot.area}</span>
+                            </div>
+                            <h4 class="text-sm font-black text-cocoa-900 leading-snug">${spot.title}</h4>
+                        </div>
+                    </div>
+                    <p class="text-xs text-cocoa-700 bg-cream border border-orange-100 rounded-2xl p-2.5 leading-relaxed">
+                        💡 ${spot.tip}
+                    </p>
+                    <div class="flex items-center justify-between pt-0.5">
+                        <span class="text-[11px] font-bold text-cocoa-700">💰 預算：${spot.budget}</span>
+                        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-black text-avocado-500 bg-avocado-50 hover:bg-avocado-100 px-3 py-1.5 rounded-xl transition">
+                            Google Maps ↗
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function drawBlindBoxDate() {
+            const btn = document.getElementById('btn-draw-date');
+            btn.classList.add('animate-wiggle');
+            setTimeout(() => btn.classList.remove('animate-wiggle'), 450);
+
+            const pool = state.selectedDateCategory === '全部'
+                ? DATE_SPOTS
+                : DATE_SPOTS.filter(s => s.category === state.selectedDateCategory);
+
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
+            const mission = BLIND_BOX_TASKS[Math.floor(Math.random() * BLIND_BOX_TASKS.length)];
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('香港 ' + chosen.title)}`;
+
+            const box = document.getElementById('date-blindbox-result');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="bg-white border-2 border-avocado-400 rounded-3xl p-5 shadow-soft animate-pop space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-black bg-avocado-400 text-white px-3 py-1 rounded-full">🎁 今日盲盒約會任務卡</span>
+                        <span class="text-xs font-bold text-avocado-500">📍 ${chosen.area}</span>
+                    </div>
+
+                    <div class="text-center py-1">
+                        <div class="text-5xl mb-2">${chosen.emoji}</div>
+                        <h3 class="text-lg font-black text-cocoa-900">${chosen.title}</h3>
+                        <p class="text-xs text-cocoa-700 mt-2 leading-relaxed">${chosen.tip}</p>
+                    </div>
+
+                    <div class="bg-peach-50 border border-peach-200 rounded-2xl p-3">
+                        <span class="text-[11px] font-black text-peach-500 block mb-0.5">✨ 今日小任務：</span>
+                        <p class="text-xs font-bold text-cocoa-800">${mission}</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-press bg-avocado-400 hover:bg-avocado-500 text-white font-black text-xs py-3 rounded-2xl text-center">
+                            🗺️ Google Maps 出發
+                        </a>
+                        <button type="button" id="btn-copy-blindbox" class="btn-press bg-cream hover:bg-avocado-50 text-cocoa-800 font-black text-xs py-3 rounded-2xl border-2 border-avocado-200">
+                            📋 複製 Send 畀另一半
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const shareText = `🎁【今日盲盒約會任務】\n📍 地點：${chosen.title}（${chosen.area}）\n✨ 小任務：${mission}\n一齊開開心心出發啦！💕`;
+            document.getElementById('btn-copy-blindbox').onclick = () => {
+                copyTextSafe(shareText, '已複製約會任務！快啲貼去 WhatsApp 啦 💕');
+            };
+        }
+
+        function getCalmStageKey() {
+            if (state.calmSecondsLeft > 10 * 60) return 'stage1';
+            if (state.calmSecondsLeft > 5 * 60) return 'stage2';
+            return 'stage3';
+        }
+
+        function getCalmStageLabel(stageKey) {
+            if (stageKey === 'stage1') return '🫂 暖心安撫 · 前 5 分鐘先降溫';
+            if (stageKey === 'stage2') return '🌿 暖心安撫 · 中段慢慢平伏';
+            return '🌤️ 暖心安撫 · 準備溫柔溝通';
+        }
+
+        function renderComfortWording() {
+            const stageKey = getCalmStageKey();
+            const list = COMFORT_WORDINGS[stageKey];
+            const item = list[state.comfortIndexOffset % list.length];
+
+            document.getElementById('comfort-stage-badge').textContent = getCalmStageLabel(stageKey);
+            document.getElementById('comfort-message-text').textContent = item.msg;
+            document.getElementById('comfort-subtext').textContent = item.sub;
+        }
+
+        function cycleComfortWording() {
+            state.comfortIndexOffset += 1;
+            renderComfortWording();
+        }
+
+        function updateCalmTimerUI() {
+            const mins = Math.floor(state.calmSecondsLeft / 60).toString().padStart(2, '0');
+            const secs = (state.calmSecondsLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function startBreathingGuide() {
+            const phases = ['吸氣 4 秒...', '輕輕停留 4 秒...', '慢慢呼氣 4 秒...'];
+            let idx = 0;
+            const phaseEl = document.getElementById('breathing-phase');
+            phaseEl.textContent = phases[0];
+
+            clearInterval(state.phaseInterval);
+            state.phaseInterval = setInterval(() => {
+                idx = (idx + 1) % phases.length;
+                phaseEl.textContent = phases[idx];
+            }, 4000);
+        }
+
+        function toggleCalmTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            const circle = document.getElementById('breathing-circle');
+
+            if (state.isCalmRunning) {
+                clearInterval(state.calmInterval);
+                clearInterval(state.phaseInterval);
+                state.isCalmRunning = false;
+                circle.classList.remove('breathing-active');
+                document.getElementById('breathing-phase').textContent = '已暫停';
+                btn.textContent = '▶️ 繼續 15 分鐘冷靜倒數';
+                return;
+            }
+
+            if (state.calmSecondsLeft <= 0) {
+                state.calmSecondsLeft = TOTAL_CALM_SECONDS;
+                updateCalmTimerUI();
+            }
+
+            state.isCalmRunning = true;
+            btn.textContent = '⏸️ 暫停冷靜倒數';
+            circle.classList.add('breathing-active');
+            startBreathingGuide();
+
+            state.calmInterval = setInterval(() => {
+                if (state.calmSecondsLeft > 0) {
+                    state.calmSecondsLeft -= 1;
+                    updateCalmTimerUI();
+
+                    if (state.calmSecondsLeft === 10 * 60 || state.calmSecondsLeft === 5 * 60) {
+                        state.comfortIndexOffset = 0;
+                        renderComfortWording();
+                    }
+                } else {
+                    clearInterval(state.calmInterval);
+                    clearInterval(state.phaseInterval);
+                    state.isCalmRunning = false;
+                    circle.classList.remove('breathing-active');
+                    document.getElementById('breathing-phase').textContent = '15 分鐘冷靜完成 🕊️';
+                    btn.textContent = '▶️ 再開一次 15 分鐘冷靜';
+                    renderComfortWording();
+                    showToast('15 分鐘冷靜時間到，一齊開開心心傾偈啦 🕊️');
+                }
+            }, 1000);
+
+            renderComfortWording();
+        }
+
+        function resetCalmTimer() {
+            clearInterval(state.calmInterval);
+            clearInterval(state.phaseInterval);
+            state.isCalmRunning = false;
+            state.calmSecondsLeft = TOTAL_CALM_SECONDS;
+            state.comfortIndexOffset = 0;
+            updateCalmTimerUI();
+            document.getElementById('breathing-circle').classList.remove('breathing-active');
+            document.getElementById('breathing-phase').textContent = '吸氣 · 停留 · 呼氣';
+            document.getElementById('btn-timer-toggle').textContent = '▶️ 開始 15 分鐘冷靜倒數';
+            renderComfortWording();
+            showToast('已重設 15:00 冷靜倒數');
+        }
+
+        function goToMakeupEat() {
+            switchTab('eat');
+            drawFoodResult(true);
+            showToast('🍰 已切換至「和好甜品模式」');
+        }
+
+        function renderIcebreakerGameButtons() {
+            const container = document.getElementById('icebreaker-game-buttons');
+            container.innerHTML = '';
+
+            ICEBREAKER_GAMES.forEach((game, idx) => {
+                const isSelected = state.selectedIcebreakerId === game.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isSelected
+                    ? 'text-xs font-black px-3 py-2 rounded-2xl bg-avocado-400 text-white border-2 border-avocado-500 transition'
+                    : 'text-xs font-bold px-3 py-2 rounded-2xl bg-cream text-cocoa-700 border-2 border-avocado-100 hover:border-avocado-300 transition';
+                btn.textContent = `${idx + 1}. ${game.label}`;
+                btn.onclick = () => {
+                    state.selectedIcebreakerId = game.id;
+                    renderIcebreakerGameButtons();
+                    renderIcebreakerGameCard();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderIcebreakerGameCard() {
+            const idx = ICEBREAKER_GAMES.findIndex(g => g.id === state.selectedIcebreakerId);
+            const safeIdx = idx >= 0 ? idx : 0;
+            const game = ICEBREAKER_GAMES[safeIdx];
+            const box = document.getElementById('icebreaker-game-box');
+
+            box.innerHTML = `
+                <div class="animate-pop space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-black bg-avocado-100 text-avocado-500 px-2.5 py-0.5 rounded-full">
+                            🎮 破冰小遊戲 ${safeIdx + 1} / ${ICEBREAKER_GAMES.length}
+                        </span>
+                        <span class="text-xl leading-none">${game.emoji}</span>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-black text-cocoa-900 leading-snug">${game.title}</h4>
+                    </div>
+                    <p class="text-xs text-cocoa-800 leading-relaxed">${game.rule}</p>
+                    <div class="pt-1 border-t border-avocado-200/70 space-y-2">
+                        <span class="text-[11px] font-black text-cocoa-700 block">💌 破冰邀請句：</span>
+                        <p id="icebreaker-copy-text" class="text-xs font-bold text-cocoa-900 bg-white border border-avocado-200 rounded-xl p-2.5 leading-relaxed break-words"></p>
+                        <button type="button" id="btn-copy-icebreaker" class="w-full btn-press bg-avocado-400 hover:bg-avocado-500 text-white font-black text-xs py-2.5 rounded-xl transition">
+                            📋 複製破冰邀請 Send 畀另一半
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('icebreaker-copy-text').textContent = game.happyPrompt;
+            document.getElementById('btn-copy-icebreaker').onclick = () => {
+                copyTextSafe(game.happyPrompt, '已複製破冰小遊戲邀請！一齊開開心心玩啦 🎮');
+            };
+        }
+
+        function drawRandomIcebreakerGame() {
+            const btn = document.getElementById('btn-random-icebreaker');
+            btn.classList.add('animate-wiggle');
+            setTimeout(() => btn.classList.remove('animate-wiggle'), 450);
+
+            const currentIdx = ICEBREAKER_GAMES.findIndex(g => g.id === state.selectedIcebreakerId);
+            let nextIdx = Math.floor(Math.random() * ICEBREAKER_GAMES.length);
+            if (ICEBREAKER_GAMES.length > 1 && nextIdx === currentIdx) {
+                nextIdx = (nextIdx + 1) % ICEBREAKER_GAMES.length;
+            }
+            state.selectedIcebreakerId = ICEBREAKER_GAMES[nextIdx].id;
+            renderIcebreakerGameButtons();
+            renderIcebreakerGameCard();
+            showToast(`🎲 抽中第 ${nextIdx + 1} 款破冰小遊戲！`);
+        }
+
+        function cycleIcebreakerGame() {
+            const currentIdx = ICEBREAKER_GAMES.findIndex(g => g.id === state.selectedIcebreakerId);
+            const nextIdx = ((currentIdx >= 0 ? currentIdx : 0) + 1) % ICEBREAKER_GAMES.length;
+            state.selectedIcebreakerId = ICEBREAKER_GAMES[nextIdx].id;
+            renderIcebreakerGameButtons();
+            renderIcebreakerGameCard();
+        }
+
+        function getFilteredDeepTalkList() {
+            if (state.selectedDeepTalkTheme === '全部') {
+                return DEEP_TALK_QUESTIONS;
+            }
+            return DEEP_TALK_QUESTIONS.filter(q => q.theme === state.selectedDeepTalkTheme);
+        }
+
+        function renderDeepTalkThemeButtons() {
+            const container = document.getElementById('deeptalk-theme-buttons');
+            container.innerHTML = '';
+
+            DEEP_TALK_THEMES.forEach(theme => {
+                const isActive = state.selectedDeepTalkTheme === theme;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isActive
+                    ? 'shrink-0 text-xs font-black px-3 py-1.5 rounded-2xl bg-mist-400 text-white border-2 border-mist-500 transition'
+                    : 'shrink-0 text-xs font-bold px-3 py-1.5 rounded-2xl bg-cream text-cocoa-700 border-2 border-mist-200 hover:border-mist-300 transition';
+                btn.textContent = theme;
+                btn.onclick = () => {
+                    state.selectedDeepTalkTheme = theme;
+                    state.currentDeepTalkIndex = 0;
+                    renderDeepTalkThemeButtons();
+                    renderDeepTalkCard();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderDeepTalkCard() {
+            const list = getFilteredDeepTalkList();
+            if (list.length === 0) return;
+            if (state.currentDeepTalkIndex >= list.length) {
+                state.currentDeepTalkIndex = 0;
+            }
+            const item = list[state.currentDeepTalkIndex];
+            const box = document.getElementById('deeptalk-card-box');
+
+            box.innerHTML = `
+                <div class="animate-pop space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-black bg-mist-100 text-mist-500 px-2.5 py-0.5 rounded-full">🏷️ ${item.theme}</span>
+                        <span class="text-[11px] font-bold text-cocoa-700/60">第 ${item.id} 題 · 本分類 ${state.currentDeepTalkIndex + 1} / ${list.length}</span>
+                    </div>
+                    <h4 class="text-sm font-black text-cocoa-900 leading-relaxed py-0.5">
+                        「${item.question}」
+                    </h4>
+                    <p class="text-xs text-cocoa-700 bg-white/85 border border-mist-200/80 rounded-2xl p-3 leading-relaxed">
+                        ${item.guide}
+                    </p>
+                    <button type="button" id="btn-copy-deeptalk" class="w-full btn-press bg-white hover:bg-mist-50 text-cocoa-800 font-black text-xs py-2.5 rounded-2xl border-2 border-mist-200 transition">
+                        📋 複製題目去傾偈
+                    </button>
+                </div>
+            `;
+
+            const shareText = `💬【情侶對話題目｜${item.theme}】\n「${item.question}」\n一齊開開心心慢慢傾下好唔好？💕`;
+            document.getElementById('btn-copy-deeptalk').onclick = () => {
+                copyTextSafe(shareText, '已複製對話題目！💕');
+            };
+        }
+
+        function drawNextDeepTalk(isRandom = false) {
+            const list = getFilteredDeepTalkList();
+            if (list.length === 0) return;
+
+            if (isRandom) {
+                const btn = document.getElementById('btn-deeptalk-blind');
+                btn.classList.add('animate-wiggle');
+                setTimeout(() => btn.classList.remove('animate-wiggle'), 450);
+
+                if (list.length === 1) {
+                    state.currentDeepTalkIndex = 0;
+                } else {
+                    let nextIdx = Math.floor(Math.random() * list.length);
+                    if (nextIdx === state.currentDeepTalkIndex) {
+                        nextIdx = (nextIdx + 1) % list.length;
+                    }
+                    state.currentDeepTalkIndex = nextIdx;
+                }
+            } else {
+                state.currentDeepTalkIndex = (state.currentDeepTalkIndex + 1) % list.length;
+            }
+
+            renderDeepTalkCard();
+        }
+
+        function copyTextSafe(text, successMsg) {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.style.position = 'fixed';
+            area.style.left = '-9999px';
+            document.body.appendChild(area);
+            area.focus();
+            area.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || '已複製到剪貼簿！');
+            } catch (e) {
+                showToast('複製失敗，請手動長按複製');
+            }
+            document.body.removeChild(area);
+        }
+    </script>
+</body>
+</html>
